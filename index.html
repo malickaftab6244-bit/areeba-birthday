@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Happy Birthday, Areeba ✨ | Midnight Surprise</title>
+
+  <!-- Open Graph / WhatsApp Link Preview Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="✨ A Special Midnight Surprise for Areeba ✨" />
+  <meta property="og:description" content="Counting down to 12:00 AM for someone truly unforgettable. Tap to open your birthday surprise..." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/malickaftab6244-bit/areeba-birthday/main/photos/photo-1.jpg" />
+  <meta name="theme-color" content="#0b0914" />
+
+  <!-- Google Fonts: Great Vibes, Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            midnight: '#0b0914',
+            twilight: '#1a1025',
+            plum: '#2d142c',
+            rosegold: '#f4c2c2',
+            champagne: '#e0a96d',
+            blush: '#ffcad4',
+          },
+          animation: {
+            'float-slow': 'floatSlow 7s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+            'shimmer': 'shimmer 3s linear infinite',
+            'flicker': 'flicker 0.18s infinite alternate',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-12px) rotate(1.5deg)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.75', transform: 'scale(1)' },
+              '50%': { opacity: '1', transform: 'scale(1.04)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% center' },
+              '100%': { backgroundPosition: '200% center' },
+            },
+            flicker: {
+              '0%': { transform: 'scale(1) rotate(-2deg)', opacity: '0.92' },
+              '100%': { transform: 'scale(1.08) rotate(2deg)', opacity: '1' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Romantic Gradients & Glassmorphism */
+    body {
+      background: radial-gradient(circle at 20% 15%, #2d142c 0%, #1a1025 45%, #0b0914 100%);
+      color: #fdf6f6;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.02) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(224, 169, 109, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(90deg, #f4c2c2 0%, #fff0dc 35%, #e0a96d 65%, #f4c2c2 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 5s linear infinite;
+    }
+
+    .btn-rose-gold {
+      background: linear-gradient(135deg, #e0a96d 0%, #d48c96 50%, #c97b84 100%);
+      box-shadow: 0 10px 28px -6px rgba(224, 169, 109, 0.45);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-rose-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px -4px rgba(244, 194, 194, 0.6);
+    }
+
+    .btn-rose-gold:active {
+      transform: scale(0.97);
+    }
+
+    /* Polaroid Card Styling */
+    .polaroid-frame {
+      background: linear-gradient(180deg, rgba(35, 22, 46, 0.85) 0%, rgba(22, 14, 30, 0.92) 100%);
+      border: 1px solid rgba(244, 194, 194, 0.24);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+    }
+
+    .polaroid-frame:hover {
+      transform: translateY(-8px) scale(1.015);
+      border-color: rgba(224, 169, 109, 0.65);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6), 0 0 25px rgba(224, 169, 109, 0.22);
+    }
+
+    /* Candle Flame & Smoke Animations */
+    .candle-flame {
+      background: radial-gradient(ellipse at bottom, #fff7d6 0%, #ffbe3d 55%, #ff6b35 100%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 14px #ffbe3d, 0 0 28px rgba(255, 190, 61, 0.65);
+      transform-origin: bottom center;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .candle-flame.blown-out {
+      opacity: 0;
+      transform: scale(0) translateY(-10px);
+      pointer-events: none;
+    }
+
+    @keyframes riseSmoke {
+      0% { opacity: 0.7; transform: translateY(0) scale(0.7); }
+      100% { opacity: 0; transform: translateY(-38px) scale(1.8); }
+    }
+
+    .smoke-wisp {
+      opacity: 0;
+    }
+
+    .smoke-wisp.active {
+      animation: riseSmoke 1.8s ease-out forwards;
+    }
+
+    /* Envelope Animation */
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Tap-to-spawn floating heart */
+    @keyframes floatUpHeart {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+      }
+      60% {
+        opacity: 0.9;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -140px) scale(1.35) rotate(18deg);
+      }
+    }
+
+    .tap-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: floatUpHeart 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0914;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(224, 169, 109, 0.35);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-champagne/30 selection:text-white">
+
+  <!-- Ambient Starfield & Floating Orbs Canvas -->
+  <canvas id="ambientCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Floating Music Box Controls (Top Right) -->
+  <div class="fixed top-4 right-4 z-40 flex items-center gap-2">
+    <button id="musicToggleBtn" onclick="toggleMusicBox()" aria-label="Toggle Birthday Music Box"
+      class="glass-card px-3.5 py-2 rounded-full flex items-center gap-2 text-xs sm:text-sm font-medium text-rosegold hover:text-white transition-all border border-champagne/30 shadow-lg">
+      <span id="musicIcon" class="text-base">🎵</span>
+      <span id="musicLabel">Play Melody</span>
+    </button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: MIDNIGHT 12:00 AM COUNTDOWN LOCK SCREEN           -->
+  <!-- ========================================================= -->
+  <main id="countdownSection" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-12 transition-all duration-700">
+    <div class="max-w-lg w-full glass-card rounded-3xl p-7 sm:p-10 text-center relative overflow-hidden">
+      <!-- Subtle top halo -->
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 bg-champagne/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-champagne/25 text-champagne text-xs tracking-widest uppercase mb-5">
+        <span>✨</span>
+        <span>Midnight Surprise</span>
+        <span>✨</span>
+      </div>
+
+      <h1 class="font-script text-5xl sm:text-6xl gold-gradient-text leading-tight mb-2">
+        For Areeba
+      </h1>
+      <p class="font-serif italic text-rosegold/90 text-base sm:text-lg mb-7">
+        Something magical unlocks the second the clock strikes 12:00 AM...
+      </p>
+
+      <!-- Countdown Boxes -->
+      <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-7">
+        <div class="glass-card rounded-2xl py-4 px-2 border border-champagne/30">
+          <div id="cdHours" class="font-serif text-3xl sm:text-5xl font-bold text-white tracking-tight">00</div>
+          <div class="text-[11px] sm:text-xs uppercase tracking-widest text-rosegold/75 mt-1">Hours</div>
+        </div>
+        <div class="glass-card rounded-2xl py-4 px-2 border border-champagne/30">
+          <div id="cdMinutes" class="font-serif text-3xl sm:text-5xl font-bold text-white tracking-tight">00</div>
+          <div class="text-[11px] sm:text-xs uppercase tracking-widest text-rosegold/75 mt-1">Minutes</div>
+        </div>
+        <div class="glass-card rounded-2xl py-4 px-2 border border-champagne/30 relative overflow-hidden">
+          <div class="absolute inset-0 bg-champagne/5 animate-pulse"></div>
+          <div id="cdSeconds" class="font-serif text-3xl sm:text-5xl font-bold text-champagne tracking-tight relative z-10">00</div>
+          <div class="text-[11px] sm:text-xs uppercase tracking-widest text-rosegold/75 mt-1 relative z-10">Seconds</div>
+        </div>
+      </div>
+
+      <p id="targetTimeNote" class="text-xs text-white/60 mb-6">
+        Waiting for midnight in your local time...
+      </p>
+
+      <!-- Subtle Preview Button for Sender / Early Testing -->
+      <div class="pt-4 border-t border-white/10 flex flex-col items-center gap-2">
+        <button onclick="unlockCelebration(true)"
+          class="text-xs text-rosegold/75 hover:text-champagne underline decoration-champagne/40 underline-offset-4 transition-colors py-1.5 px-3 rounded-lg hover:bg-white/5">
+          Preview Celebration Now ✨
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: FULL MIDNIGHT BIRTHDAY CELEBRATION EXPERIENCE     -->
+  <!-- ========================================================= -->
+  <div id="celebrationSection" class="hidden relative z-10 pb-24">
+
+    <!-- HERO SECTION -->
+    <header class="min-h-[88vh] flex flex-col items-center justify-center text-center px-4 pt-16 pb-10 relative">
+      <div class="max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs sm:text-sm text-champagne tracking-widest uppercase mb-6 animate-float-slow">
+          <span>🌙</span>
+          <span>12:00 AM • It’s Officially Your Day</span>
+          <span>✨</span>
+        </div>
+
+        <h1 class="font-script text-6xl sm:text-7xl md:text-8xl gold-gradient-text leading-tight mb-4 drop-shadow">
+          Happy Birthday, Areeba!
+        </h1>
+
+        <p class="font-serif italic text-lg sm:text-2xl text-rosegold/95 max-w-xl mx-auto leading-relaxed mb-8">
+          “May your year be filled with soft mornings, golden sunsets, endless laughter, and every dream your heart quietly wishes for.”
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <a href="#memories" class="btn-rose-gold text-midnight font-semibold px-6 py-3 rounded-full text-sm sm:text-base flex items-center gap-2">
+            <span>Explore Your Memories</span>
+            <span>📸</span>
+          </a>
+          <button onclick="fireGrandConfetti()" class="glass-card px-5 py-3 rounded-full text-sm sm:text-base text-rosegold hover:text-white border border-champagne/35 transition-all">
+            Celebrate Again 🎉
+          </button>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="mt-14 text-rosegold/60 text-xs flex flex-col items-center gap-1.5 animate-bounce">
+        <span>Scroll down for your surprises</span>
+        <span>↓</span>
+      </div>
+    </header>
+
+    <!-- SECTION 1: PHOTO GALLERY (LOADED FROM GITHUB /photos/ FOLDER) -->
+    <section id="memories" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+      <div class="text-center mb-12">
+        <span class="text-xs uppercase tracking-[0.25em] text-champagne">Captured Moments</span>
+        <h2 class="font-serif text-3xl sm:text-5xl text-white mt-2">
+          Five Shades of <span class="italic text-rosegold">Areeba</span>
+        </h2>
+        <p class="text-sm sm:text-base text-white/70 max-w-md mx-auto mt-3">
+          Every frame tells a story of grace, warmth, and the effortless magic you bring everywhere. Tap any photo to view full screen.
+        </p>
+      </div>
+
+      <!-- Responsive Masonry / Polaroid Grid -->
+      <div id="photoGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Cards injected dynamically by JS with multi-extension fallback (.jpg, .jpeg, .png, .webp) -->
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE BIRTHDAY CAKE & WISH -->
+    <section class="max-w-2xl mx-auto px-4 py-14">
+      <div class="glass-card rounded-3xl p-7 sm:p-10 text-center relative overflow-hidden">
+        <span class="text-xs uppercase tracking-[0.25em] text-champagne">Midnight Ritual</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-white mt-2 mb-2">
+          Close Your Eyes & Make a Wish
+        </h2>
+        <p class="text-sm text-rosegold/85 mb-8">
+          Think of your biggest dream for this new chapter, then tap the button below to blow out the candles.
+        </p>
+
+        <!-- Custom Multi-Tier SVG / CSS Birthday Cake -->
+        <div class="relative mx-auto w-64 h-56 flex flex-col items-center justify-end select-none my-4">
+          <!-- Candles Row -->
+          <div class="flex items-end justify-center gap-7 z-20 -mb-1">
+            <!-- Candle 1 -->
+            <div class="flex flex-col items-center relative">
+              <div class="smoke-wisp w-3 h-3 rounded-full bg-white/50 blur-[2px] -mb-2"></div>
+              <div class="candle-flame w-3.5 h-5 animate-flicker mb-0.5"></div>
+              <div class="w-2.5 h-10 rounded-t-sm bg-gradient-to-b from-rosegold to-champagne border border-white/20"></div>
+            </div>
+            <!-- Candle 2 (Center taller) -->
+            <div class="flex flex-col items-center relative">
+              <div class="smoke-wisp w-3.5 h-3.5 rounded-full bg-white/50 blur-[2px] -mb-2"></div>
+              <div class="candle-flame w-4 h-6 animate-flicker mb-0.5"></div>
+              <div class="w-3 h-12 rounded-t-sm bg-gradient-to-b from-white via-rosegold to-champagne border border-white/30"></div>
+            </div>
+            <!-- Candle 3 -->
+            <div class="flex flex-col items-center relative">
+              <div class="smoke-wisp w-3 h-3 rounded-full bg-white/50 blur-[2px] -mb-2"></div>
+              <div class="candle-flame w-3.5 h-5 animate-flicker mb-0.5"></div>
+              <div class="w-2.5 h-10 rounded-t-sm bg-gradient-to-b from-rosegold to-champagne border border-white/20"></div>
+            </div>
+          </div>
+
+          <!-- Top Tier -->
+          <div class="w-36 h-14 rounded-t-2xl bg-gradient-to-r from-[#3d1c3c] via-[#592652] to-[#3d1c3c] border-t-4 border-rosegold relative shadow-lg z-10 flex items-center justify-around px-3">
+            <span class="w-2 h-2 rounded-full bg-champagne"></span>
+            <span class="w-2 h-2 rounded-full bg-rosegold"></span>
+            <span class="w-2 h-2 rounded-full bg-champagne"></span>
+            <span class="w-2 h-2 rounded-full bg-rosegold"></span>
+          </div>
+
+          <!-- Bottom Tier -->
+          <div class="w-52 h-16 rounded-t-2xl bg-gradient-to-r from-[#291229] via-[#451d40] to-[#291229] border-t-4 border-champagne relative shadow-xl flex items-center justify-center">
+            <span class="font-script text-2xl text-rosegold tracking-wide">Areeba</span>
+          </div>
+
+          <!-- Cake Stand Plate -->
+          <div class="w-60 h-3 rounded-full bg-gradient-to-r from-champagne/40 via-champagne to-champagne/40 shadow-md"></div>
+          <div class="w-20 h-4 bg-gradient-to-b from-champagne/70 to-champagne/30 rounded-b-lg"></div>
+        </div>
+
+        <!-- Blow Candles CTA -->
+        <div class="mt-6">
+          <button id="blowCandlesBtn" onclick="blowOutCandles()"
+            class="btn-rose-gold text-midnight font-semibold px-7 py-3.5 rounded-full text-sm sm:text-base inline-flex items-center gap-2">
+            <span>Make a Wish & Blow Candles</span>
+            <span>🎂</span>
+          </button>
+        </div>
+
+        <!-- Secret Wish Revealed After Blowing Candles -->
+        <div id="wishRevealBox" class="hidden mt-7 p-5 rounded-2xl bg-white/5 border border-champagne/40 text-center transition-all duration-500">
+          <p class="font-script text-3xl text-champagne mb-1">Your Wish is Sent to the Stars ✨</p>
+          <p class="text-sm sm:text-base text-rosegold/95 leading-relaxed">
+            May every single wish you made tonight turn into reality. You deserve a lifetime of pure happiness, love, and unforgettable adventures, Areeba!
+          </p>
+          <button onclick="relightCandles()" class="mt-3 text-xs text-white/50 hover:text-rosegold underline">
+            Relight Candles 🕯️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE WAX-SEALED LOVE / BIRTHDAY LETTER -->
+    <section class="max-w-2xl mx-auto px-4 py-12">
+      <div class="text-center mb-8">
+        <span class="text-xs uppercase tracking-[0.25em] text-champagne">A Note From the Heart</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-white mt-2">
+          Sealed With Warmest Wishes
+        </h2>
+      </div>
+
+      <!-- Envelope Wrapper -->
+      <div id="envelopeCard" onclick="toggleEnvelope()" class="cursor-pointer group">
+        <!-- Closed Envelope Prompt -->
+        <div id="envelopeClosedView" class="glass-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden transition-all duration-500 hover:border-champagne/60">
+          <!-- Decorative Envelope Lines -->
+          <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-gradient-to-br from-[#c94a5a] to-[#8a2432] border-2 border-champagne/70 shadow-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+            <span class="font-script text-3xl text-champagne font-bold">A</span>
+          </div>
+          <h3 class="font-serif text-2xl text-white mb-2">A Special Birthday Letter for Areeba</h3>
+          <p class="text-sm text-rosegold/80 mb-5">Tap the wax seal to open your letter</p>
+          <span class="inline-block px-4 py-1.5 rounded-full bg-white/5 border border-champagne/30 text-xs text-champagne tracking-wider uppercase">
+            Tap to Open 💌
+          </span>
+        </div>
+
+        <!-- Opened Letter Content -->
+        <div id="envelopeOpenedView" class="hidden glass-card rounded-3xl p-7 sm:p-11 border border-champagne/45 shadow-2xl relative">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+            <span class="font-script text-3xl text-champagne">Dearest Areeba,</span>
+            <span class="text-xs text-rosegold/70 uppercase tracking-widest">12:00 AM</span>
+          </div>
+
+          <div class="space-y-4 font-serif text-base sm:text-lg text-white/90 leading-relaxed">
+            <p>
+              Happy Birthday! As the clock strikes midnight and a brand-new year of your life begins, I wanted to create a little corner of the internet just to celebrate <span class="italic text-rosegold">you</span>.
+            </p>
+            <p>
+              There is something truly rare about the kindness in your heart, the warmth in your smile, and the effortless grace with which you brighten every room you walk into. Looking through these photos is a reminder of just how special you are.
+            </p>
+            <p>
+              May this upcoming year bring you peace that stays, dreams that unfold effortlessly, and moments so beautiful they take your breath away. Never stop shining the way you do.
+            </p>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between">
+            <div>
+              <p class="text-xs uppercase tracking-widest text-rosegold/70">With warmest wishes always,</p>
+              <p class="font-script text-3xl text-champagne mt-1">Someone who adores you ✨</p>
+            </div>
+            <button onclick="event.stopPropagation(); toggleEnvelope();" class="text-xs text-white/50 hover:text-rosegold px-3 py-1.5 rounded-full border border-white/10">
+              Fold Letter
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER & RETURN TO COUNTDOWN OPTION -->
+    <footer class="text-center px-4 pt-10 pb-6 text-xs text-white/50 space-y-3">
+      <p class="text-rosegold/75">Tap anywhere on the screen to send floating hearts ✨</p>
+      <p>Crafted exclusively for Areeba’s Midnight Birthday</p>
+      <div id="previewReturnWrap" class="hidden pt-2">
+        <button onclick="returnToCountdown()" class="text-champagne/80 hover:text-champagne underline underline-offset-4">
+          ← Back to Midnight Countdown Timer
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- FULL-SCREEN PHOTO LIGHTBOX MODAL                          -->
+  <!-- ========================================================= -->
+  <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-xl flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="max-w-3xl w-full glass-card rounded-3xl p-4 sm:p-6 relative text-center">
+      <button onclick="closeLightbox()" aria-label="Close photo preview"
+        class="absolute top-3 right-3 w-10 h-10 rounded-full bg-black/60 border border-white/20 text-white hover:text-champagne flex items-center justify-center text-lg z-10">
+        ✕
+      </button>
+
+      <div class="rounded-2xl overflow-hidden bg-midnight/80 max-h-[70vh] flex items-center justify-center">
+        <img id="lightboxImg" src="" alt="Areeba Memory" class="max-h-[70vh] w-auto object-contain rounded-xl" />
+      </div>
+
+      <h3 id="lightboxTitle" class="font-serif text-xl sm:text-2xl text-champagne mt-4"></h3>
+      <p id="lightboxCaption" class="text-sm text-rosegold/90 mt-1"></p>
+
+      <!-- Prev / Next Controls -->
+      <div class="flex items-center justify-center gap-4 mt-5">
+        <button onclick="navigateLightbox(-1)" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs sm:text-sm text-white">
+          ← Previous
+        </button>
+        <button onclick="navigateLightbox(1)" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs sm:text-sm text-white">
+          Next →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC (COUNTDOWN, PHOTOS, AUDIO, PARTICLES)   -->
+  <!-- ========================================================= -->
+  <script>
+    /**
+     * 1. PHOTO GALLERY CONFIGURATION (GitHub Repo: ./photos/photo-1 to photo-5)
+     * Automatically tries .jpg, .jpeg, .png, .webp so whichever format you upload
+     * into https://github.com/malickaftab6244-bit/areeba-birthday/tree/main/photos
+     * works seamlessly!
+     */
+    const PHOTO_MEMORIES = [
+      {
+        baseName: './photos/photo-1',
+        title: 'Pure Radiance',
+        caption: 'A smile that effortlessly outshines the midnight stars.'
+      },
+      {
+        baseName: './photos/photo-2',
+        title: 'Timeless Grace',
+        caption: 'Every moment captured with you feels like poetry in motion.'
+      },
+      {
+        baseName: './photos/photo-3',
+        title: 'Golden Glow',
+        caption: 'Bringing warmth, laughter, and magic wherever you go.'
+      },
+      {
+        baseName: './photos/photo-4',
+        title: 'Unforgettable',
+        caption: 'The kind of beauty that stays in the heart long after the moment passes.'
+      },
+      {
+        baseName: './photos/photo-5',
+        title: 'Here’s to You',
+        caption: 'Celebrating the wonderful soul you are today and always.'
+      }
+    ];
+
+    const EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG'];
+    let currentLightboxIndex = 0;
+
+    function renderPhotoGallery() {
+      const grid = document.getElementById('photoGalleryGrid');
+      grid.innerHTML = '';
+
+      PHOTO_MEMORIES.forEach((item, index) => {
+        const card = document.createElement('article');
+        // Make the 5th card centered nicely on desktop
+        const extraSpan = index === 4 ? 'sm:col-span-2 lg:col-span-1 lg:col-start-2' : '';
+        card.className = `polaroid-frame rounded-3xl p-4 flex flex-col justify-between cursor-pointer group ${extraSpan}`;
+        card.onclick = () => openLightbox(index);
+
+        const imgWrapper = document.createElement('div');
+        imgWrapper.className = 'relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-midnight/70 border border-white/10';
+
+        const img = document.createElement('img');
+        img.alt = `${item.title} - Areeba`;
+        img.loading = 'lazy';
+        img.className = 'w-full h-full object-cover transition-transform duration-700 group-hover:scale-105';
+
+        // Track extension attempts
+        let extIndex = 0;
+        img.src = item.baseName + EXTENSIONS[extIndex];
+
+        img.onerror = function () {
+          extIndex++;
+          if (extIndex < EXTENSIONS.length) {
+            img.src = item.baseName + EXTENSIONS[extIndex];
+          } else {
+            // Elegant romantic fallback card if photo hasn't been uploaded yet
+            img.style.display = 'none';
+            const fallback = document.createElement('div');
+            fallback.className = 'w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#2d142c] to-[#140c1f]';
+            fallback.innerHTML = `
+              <span class="text-4xl mb-3">✨</span>
+              <p class="font-serif italic text-rosegold text-lg">Memory #${index + 1}</p>
+              <p class="text-xs text-white/55 mt-1">Ready for <code class="text-champagne">photo-${index + 1}.jpg</code></p>
+            `;
+            imgWrapper.appendChild(fallback);
+          }
+        };
+
+        // Subtle hover overlay badge
+        const badge = document.createElement('div');
+        badge.className = 'absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-[11px] text-rosegold opacity-90 group-hover:opacity-100 transition-opacity';
+        badge.textContent = `0${index + 1} • View`;
+
+        imgWrapper.appendChild(img);
+        imgWrapper.appendChild(badge);
+
+        const captionBox = document.createElement('div');
+        captionBox.className = 'pt-4 pb-1 px-1 text-center';
+        captionBox.innerHTML = `
+          <h3 class="font-serif text-xl text-champagne">${item.title}</h3>
+          <p class="text-xs sm:text-sm text-rosegold/80 mt-1 leading-relaxed">${item.caption}</p>
+        `;
+
+        card.appendChild(imgWrapper);
+        card.appendChild(captionBox);
+        grid.appendChild(card);
+
+        // Save resolved src for Lightbox
+        item.imgElement = img;
+      });
+    }
+
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      const item = PHOTO_MEMORIES[index];
+      const lightboxImg = document.getElementById('lightboxImg');
+      lightboxImg.src = item.imgElement && item.imgElement.style.display !== 'none'
+        ? item.imgElement.src
+        : `https://placehold.co/800x1000/1a1025/f4c2c2?text=Areeba+Memory+${index + 1}`;
+      document.getElementById('lightboxTitle').textContent = item.title;
+      document.getElementById('lightboxCaption').textContent = item.caption;
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+    }
+
+    function navigateLightbox(direction) {
+      currentLightboxIndex = (currentLightboxIndex + direction + PHOTO_MEMORIES.length) % PHOTO_MEMORIES.length;
+      openLightbox(currentLightboxIndex);
+    }
+
+    /**
+     * 2. SMART MIDNIGHT 12:00 AM COUNTDOWN TIMER
+     * Counts down to the upcoming 12:00:00 AM in the user's local timezone.
+     * Note: If it is currently between 12:00 AM and 12:15 AM, it unlocks automatically!
+     */
+    let isUnlocked = false;
+    let countdownInterval = null;
+
+    function getNextMidnightTarget() {
+      const now = new Date();
+      // If it's right after midnight (00:00 to 00:10), unlock immediately for the 12 AM surprise!
+      if (now.getHours() === 0 && now.getMinutes() < 10) {
+        return now;
+      }
+      const midnight = new Date(now);
+      midnight.setHours(24, 0, 0, 0); // Next 12:00:00 AM
+      return midnight;
+    }
+
+    const targetMidnight = getNextMidnightTarget();
+
+    function updateCountdown() {
+      if (isUnlocked) return;
+
+      const now = new Date();
+      const diff = targetMidnight - now;
+
+      if (diff <= 0) {
+        unlockCelebration(false);
+        return;
+      }
+
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    function unlockCelebration(isPreview = false) {
+      if (isUnlocked) return;
+      isUnlocked = true;
+
+      const cdSection = document.getElementById('countdownSection');
+      const celebSection = document.getElementById('celebrationSection');
+
+      cdSection.classList.add('opacity-0', 'scale-95');
+      setTimeout(() => {
+        cdSection.classList.add('hidden');
+        celebSection.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (isPreview) {
+          document.getElementById('previewReturnWrap').classList.remove('hidden');
+        }
+
+        fireGrandConfetti();
+        // Start gentle birthday music box if user interacted (like clicking Preview)
+        if (isPreview && !isPlayingMusic) {
+          startMusicBox();
+        }
+      }, 450);
+    }
+
+    function returnToCountdown() {
+      isUnlocked = false;
+      const cdSection = document.getElementById('countdownSection');
+      const celebSection = document.getElementById('celebrationSection');
+
+      celebSection.classList.add('hidden');
+      cdSection.classList.remove('hidden', 'opacity-0', 'scale-95');
+      updateCountdown();
+    }
+
+    /**
+     * 3. GRAND CONFETTI CELEBRATION BURST
+     */
+    function fireGrandConfetti() {
+      if (typeof confetti !== 'function') return;
+
+      const colors = ['#f4c2c2', '#e0a96d', '#ffffff', '#ffcad4', '#ffd700'];
+
+      confetti({
+        particleCount: 80,
+        spread: 75,
+        origin: { y: 0.6 },
+        colors
+      });
+
+      setTimeout(() => {
+        confetti({
+          particleCount: 55,
+          angle: 60,
+          spread: 65,
+          origin: { x: 0, y: 0.65 },
+          colors
+        });
+        confetti({
+          particleCount: 55,
+          angle: 120,
+          spread: 65,
+          origin: { x: 1, y: 0.65 },
+          colors
+        });
+      }, 350);
+    }
+
+    /**
+     * 4. INTERACTIVE BIRTHDAY CAKE CANDLES
+     */
+    function blowOutCandles() {
+      const flames = document.querySelectorAll('.candle-flame');
+      const smokes = document.querySelectorAll('.smoke-wisp');
+
+      flames.forEach((flame) => flame.classList.add('blown-out'));
+      smokes.forEach((smoke) => {
+        smoke.classList.remove('active');
+        void smoke.offsetWidth; // trigger reflow
+        smoke.classList.add('active');
+      });
+
+      document.getElementById('blowCandlesBtn').classList.add('hidden');
+      document.getElementById('wishRevealBox').classList.remove('hidden');
+
+      fireGrandConfetti();
+    }
+
+    function relightCandles() {
+      const flames = document.querySelectorAll('.candle-flame');
+      flames.forEach((flame) => flame.classList.remove('blown-out'));
+
+      document.getElementById('blowCandlesBtn').classList.remove('hidden');
+      document.getElementById('wishRevealBox').classList.add('hidden');
+    }
+
+    /**
+     * 5. WAX-SEALED LOVE LETTER TOGGLE
+     */
+    let envelopeOpen = false;
+    function toggleEnvelope() {
+      envelopeOpen = !envelopeOpen;
+      const closedView = document.getElementById('envelopeClosedView');
+      const openedView = document.getElementById('envelopeOpenedView');
+
+      if (envelopeOpen) {
+        closedView.classList.add('hidden');
+        openedView.classList.remove('hidden');
+        if (typeof confetti === 'function') {
+          confetti({
+            particleCount: 35,
+            spread: 55,
+            origin: { y: 0.7 },
+            colors: ['#f4c2c2', '#e0a96d', '#fff0dc']
+          });
+        }
+      } else {
+        openedView.classList.add('hidden');
+        closedView.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * 6. BUILT-IN WEB AUDIO API MUSIC BOX ("HAPPY BIRTHDAY" CHIME MELODY)
+     * Works 100% offline / on GitHub Pages with zero external audio files.
+     */
+    let audioCtx = null;
+    let isPlayingMusic = false;
+    let melodyTimer = null;
+    let noteStep = 0;
+
+    // Frequencies (Hz) for gentle music-box "Happy Birthday" in F Major
+    const MELODY_NOTES = [
+      { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 329.63, d: 1.1 },
+      { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 392.00, d: 0.6 }, { f: 349.23, d: 1.1 },
+      { f: 261.63, d: 0.35 }, { f: 261.63, d: 0.25 }, { f: 523.25, d: 0.6 }, { f: 440.00, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 329.63, d: 0.6 }, { f: 293.66, d: 1.1 },
+      { f: 466.16, d: 0.35 }, { f: 466.16, d: 0.25 }, { f: 440.00, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 392.00, d: 0.6 }, { f: 349.23, d: 1.3 }
+    ];
+
+    function playChimeNote(freq, duration) {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const harmonic = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      // Warm bell / music-box timbre
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      harmonic.type = 'triangle';
+      harmonic.frequency.setValueAtTime(freq * 2, now);
+
+      const harmonicGain = audioCtx.createGain();
+      harmonicGain.gain.setValueAtTime(0.03, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.14, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.45);
+
+      osc.connect(gain);
+      harmonic.connect(harmonicGain);
+      harmonicGain.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      harmonic.start(now);
+      osc.stop(now + duration + 0.5);
+      harmonic.stop(now + duration + 0.5);
+    }
+
+    function scheduleNextNote() {
+      if (!isPlayingMusic) return;
+      const current = MELODY_NOTES[noteStep % MELODY_NOTES.length];
+      playChimeNote(current.f, current.d);
+      noteStep++;
+      melodyTimer = setTimeout(scheduleNextNote, current.d * 780);
+    }
+
+    function startMusicBox() {
+      if (isPlayingMusic) return;
+      isPlayingMusic = true;
+      document.getElementById('musicIcon').textContent = '🎶';
+      document.getElementById('musicLabel').textContent = 'Pause Melody';
+      scheduleNextNote();
+    }
+
+    function stopMusicBox() {
+      isPlayingMusic = false;
+      clearTimeout(melodyTimer);
+      document.getElementById('musicIcon').textContent = '🎵';
+      document.getElementById('musicLabel').textContent = 'Play Melody';
+    }
+
+    function toggleMusicBox() {
+      if (isPlayingMusic) {
+        stopMusicBox();
+      } else {
+        startMusicBox();
+      }
+    }
+
+    /**
+     * 7. TAP ANYWHERE FOR FLOATING ROSE-GOLD HEARTS & SPARKLES
+     */
+    const HEART_SYMBOLS = ['💖', '✨', '🌸', '💛', '🤍'];
+    document.addEventListener('pointerdown', (e) => {
+      // Avoid spawning when clicking buttons/links
+      if (e.target.closest('button') || e.target.closest('a')) return;
+
+      const heart = document.createElement('span');
+      heart.className = 'tap-heart text-lg sm:text-xl select-none';
+      heart.textContent = HEART_SYMBOLS[Math.floor(Math.random() * HEART_SYMBOLS.length)];
+      heart.style.left = `${e.clientX}px`;
+      heart.style.top = `${e.clientY}px`;
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 1350);
+    });
+
+    /**
+     * 8. AMBIENT STARFIELD & FLOATING ORBS CANVAS BACKGROUND
+     */
+    function initAmbientCanvas() {
+      const canvas = document.getElementById('ambientCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const stars = Array.from({ length: 75 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.7 + 0.4,
+        alpha: Math.random(),
+        speed: Math.random() * 0.015 + 0.005,
+        driftY: -(Math.random() * 0.25 + 0.05)
+      }));
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        stars.forEach((s) => {
+          s.alpha += s.speed;
+          if (s.alpha > 1 || s.alpha < 0.15) s.speed *= -1;
+          s.y += s.driftY;
+          if (s.y < 0) s.y = height;
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(244, 194, 194, ${Math.abs(s.alpha)})`;
+          ctx.fill();
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      initAmbientCanvas();
+      renderPhotoGallery();
+      updateCountdown();
+      countdownInterval = setInterval(updateCountdown, 1000);
+    });
+  </script>
+</body>
+</html>
